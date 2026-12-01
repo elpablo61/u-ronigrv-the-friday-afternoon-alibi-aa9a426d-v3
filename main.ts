@@ -7,6 +7,7 @@ const entry = "You told me to shut it all down at 4:58 Friday, so I did — incl
 function validate(text: string): void {
   if (text.length < 1 || text.length > 160) throw new Error(`entry must be 1-160 characters, got ${text.length}`);
   if (text.includes("\n") || text.trim() !== text) throw new Error("entry must be a single line with no surrounding whitespace");
+  if (text.includes("\r")) throw new Error("entry must not contain carriage returns");
 }
 
 validate(entry);
